@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>くまもとけん — Kumamoto Prefecture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Shippori+Mincho:wght@400;700&family=Raleway:ital,wght@0,300;0,700;0,900;1,300&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Custom Properties ───────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:    #B5271F;
+      --red-lt: #d63e35;
+      --gold:   #C9972B;
+      --dark:   #0f0f18;
+      --ink:    #1a1020;
+      --cream:  #F6EFE3;
+      --mist:   #e8dfd0;
+      --white:  #ffffff;
+      --fs-xl:  clamp(2.4rem, 6vw, 5rem);
+      --fs-lg:  clamp(1.5rem, 3.5vw, 2.4rem);
+      --fs-md:  clamp(1rem, 2vw, 1.3rem);
+      --fs-sm:  clamp(0.85rem, 1.5vw, 1rem);
+      --ff-jp:  'Noto Serif JP', serif;
+      --ff-en:  'Raleway', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--ff-en);
+      background: var(--dark);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* ── Scrollbar ───────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 3px; }
+
+    /* ── Navigation ──────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.9rem 2.5rem;
+      background: rgba(15,15,24,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(181,39,31,0.3);
+    }
+    .nav-logo {
+      font-family: var(--ff-jp); font-size: 1.1rem; letter-spacing: 0.12em;
+      color: var(--gold);
+    }
+    .nav-logo span { color: var(--cream); font-size: 0.75rem; font-family: var(--ff-en); display: block; letter-spacing: 0.2em; font-weight: 300; }
+    .nav-links { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .nav-links a {
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: rgba(246,239,227,0.55); text-decoration: none;
+      padding: 0.35rem 0.7rem; border-radius: 2px;
+      transition: color 0.25s, background 0.25s;
+    }
+    .nav-links a:hover { color: var(--gold); background: rgba(201,151,43,0.1); }
+
+    /* ── Vertical slide counter ──────────────────────────────── */
+    .slide-counter {
+      position: fixed; right: 1.8rem; top: 50%; transform: translateY(-50%);
+      z-index: 90; display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: rgba(246,239,227,0.25);
+      cursor: pointer; transition: background 0.3s, transform 0.3s;
+    }
+    .dot.active { background: var(--gold); transform: scale(1.5); }
+
+    /* ── Shared section styles ───────────────────────────────── */
+    section {
+      min-height: 100vh; padding: 7rem 0 4rem;
+      display: flex; align-items: center;
+    }
+    .container { width: 90%; max-width: 1160px; margin: 0 auto; }
+
+    /* section header band */
+    .sec-tag {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 1.6rem;
+    }
+    .sec-tag .jp {
+      font-family: var(--ff-jp); font-size: 1.05rem; color: var(--gold);
+    }
+    .sec-tag .bar { width: 40px; height: 2px; background: var(--red); }
+    .sec-tag .en {
+      font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: rgba(246,239,227,0.45);
+    }
+
+    h2.slide-title {
+      font-family: var(--ff-en); font-weight: 900;
+      font-size: var(--fs-lg); line-height: 1.05;
+      margin-bottom: 0.5rem; color: var(--white);
+    }
+    p.slide-sub {
+      font-size: var(--fs-sm); color: rgba(246,239,227,0.45);
+      letter-spacing: 0.06em; margin-bottom: 2.2rem;
+    }
+
+    /* bullet item */
+    .bullet-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 0.9rem 0; border-bottom: 1px solid rgba(246,239,227,0.08);
+    }
+    .bullet-item:last-child { border-bottom: none; }
+    .bull-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--gold); flex-shrink: 0; margin-top: 0.5rem;
+    }
+    .bull-jp {
+      font-family: var(--ff-jp); font-size: 0.98rem; color: var(--gold);
+      margin-bottom: 0.2rem; line-height: 1.5;
+    }
+    .bull-en {
+      font-size: var(--fs-sm); color: rgba(246,239,227,0.65);
+      font-style: italic; line-height: 1.55;
+    }
+
+    /* image block */
+    .img-frame {
+      position: relative; overflow: hidden; border-radius: 4px;
+      background: rgba(255,255,255,0.06);
+    }
+    .img-frame img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.7s ease;
+    }
+    .img-frame:hover img { transform: scale(1.04); }
+    .img-caption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 0.6rem 1rem;
+      background: linear-gradient(transparent, rgba(0,0,0,0.65));
+      font-size: 0.72rem; letter-spacing: 0.12em; color: rgba(255,255,255,0.75);
+    }
+    .img-caption .cap-jp { font-family: var(--ff-jp); color: var(--gold); }
+
+    /* ═══════════════════════════════════════════════════════════
+       SLIDE 1 – HERO
+    ═══════════════════════════════════════════════════════════ */
+    #intro {
+      position: relative; padding: 0; min-height: 100vh;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+    }
+    .hero-bg img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(0.35) saturate(0.7);
+    }
+    .hero-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(15,15,24,0.85) 40%, rgba(181,39,31,0.2) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      min-height: 100vh; display: flex; align-items: center;
+      padding: 7rem 0 4rem;
+    }
+    .hero-inner { width: 90%; max-width: 1160px; margin: 0 auto; }
+    .hero-eyebrow {
+      font-family: var(--ff-jp); font-size: clamp(1.2rem, 3vw, 2rem);
+      color: var(--gold); letter-spacing: 0.2em; margin-bottom: 0.6rem;
+    }
+    .hero-title {
+      font-family: var(--ff-en); font-weight: 900;
+      font-size: var(--fs-xl); line-height: 1; color: var(--white);
+      text-transform: uppercase; letter-spacing: -0.01em;
+      margin-bottom: 0.5rem;
+    }
+    .hero-sub {
+      font-size: var(--fs-md); font-weight: 300; font-style: italic;
+      color: rgba(246,239,227,0.55); margin-bottom: 3rem;
+      letter-spacing: 0.08em;
+    }
+    .hero-badges {
+      display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 3rem;
+    }
+    .badge {
+      padding: 0.45rem 1.1rem; border: 1px solid rgba(201,151,43,0.4);
+      border-radius: 2px; font-size: 0.72rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--gold);
+    }
+    .hero-bullets { display: grid; gap: 0; max-width: 640px; }
+    /* vertical red bar decoration */
+    .hero-deco {
+      position: absolute; right: 8%; top: 15%; bottom: 15%;
+      width: 3px; background: linear-gradient(to bottom, transparent, var(--red), transparent);
+      z-index: 1; display: none;
+    }
+    @media (min-width: 768px) { .hero-deco { display: block; } }
+
+    /* ═══════════════════════════════════════════════════════════
+       SLIDE 2 – HISTORY
+    ═══════════════════════════════════════════════════════════ */
+    #history { background: var(--ink); }
+    .history-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem;
+      align-items: center;
+    }
+    @media (max-width: 768px) { .history-grid { grid-template-columns: 1fr; } }
+    .history-img { height: 420px; }
+
+    /* ═══════════════════════════════════════════════════════════
+       SLIDE 3 – POPULATION
+    ═══════════════════════════════════════════════════════════ */
+    #population { background: #130e1c; }
+    .pop-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem;
+      align-items: center;
+    }
+    @media (max-width: 768px) { .pop-grid { grid-template-columns: 1fr; } }
+    .stat-card {
+      background: rgba(181,39,31,0.12); border: 1px solid rgba(181,39,31,0.35);
+      border-radius: 4px; padding: 2rem; text-align: center;
+    }
+    .stat-num {
+      font-family: var(--ff-en); font-weight: 900;
+      font-size: clamp(3.5rem, 8vw, 6rem); line-height: 1;
+      color: var(--red-lt); display: block;
+    }
+    .stat-label {
+      font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(246,239,227,0.4); margin-top: 0.5rem;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       SLIDE 4 – DISTANCE
+    ═══════════════════════════════════════════════════════════ */
+    #distance { background: var(--ink); }
+    .dist-inner { max-width: 820px; }
+    .dist-timeline {
+      position: relative; margin-top: 2.5rem; padding-left: 2rem;
+    }
+    .dist-timeline::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 2px; background: linear-gradient(to bottom, var(--red), transparent);
+    }
+    .dist-stop { position: relative; padding: 0 0 2.2rem 1.5rem; }
+    .dist-stop::before {
+      content: ''; position: absolute; left: -2.4rem; top: 0.4rem;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--gold); border: 2px solid var(--dark);
+    }
+    .dist-stop .city {
+      font-family: var(--ff-en); font-weight: 900; font-size: 1.2rem;
+      color: var(--white); letter-spacing: 0.05em; margin-bottom: 0.25rem;
+    }
+    .dist-stop .note {
+      font-size: 0.82rem; color: rgba(246,239,227,0.45); letter-spacing: 0.06em;
+    }
+    .dist-badge {
+      display: inline-block; margin-top: 0.5rem;
+      background: rgba(201,151,43,0.15); border: 1px solid var(--gold);
+      border-radius: 2px; padding: 0.3rem 0.85rem;
+      font-size: 0.78rem; color: var(--gold); letter-spacing: 0.1em;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       SLIDE 5 – FAMOUS PLACES
+    ═══════════════════════════════════════════════════════════ */
+    #places { background: #0c0c16; }
+    .places-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 0;
+    }
+    @media (max-width: 700px) { .places-grid { grid-template-columns: 1fr; } }
+    .place-card {
+      position: relative; overflow: hidden; border-radius: 4px;
+      height: 380px; cursor: pointer;
+    }
+    .place-card img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.7s ease;
+      filter: brightness(0.7);
+    }
+    .place-card:hover img { transform: scale(1.06); filter: brightness(0.85); }
+    .place-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.82) 40%, transparent 100%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 1.6rem;
+    }
+    .place-jp {
+      font-family: var(--ff-jp); font-size: 1.3rem; color: var(--gold);
+      margin-bottom: 0.2rem;
+    }
+    .place-en {
+      font-size: 1.1rem; font-weight: 700; color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .place-desc {
+      font-size: 0.82rem; color: rgba(255,255,255,0.65);
+      font-style: italic; line-height: 1.5;
+    }
+    .place-desc .jp-line {
+      font-family: var(--ff-jp); font-size: 0.78rem; color: rgba(201,151,43,0.8);
+      display: block; margin-bottom: 0.15rem;
+    }
+    .places-extra { margin-top: 2rem; }
+
+    /* ═══════════════════════════════════════════════════════════
+       SLIDE 6 – FOOD & FESTIVAL
+    ═══════════════════════════════════════════════════════════ */
+    #food { background: #130e1c; }
+    .food-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    @media (max-width: 700px) { .food-grid { grid-template-columns: 1fr; } }
+    .food-card {
+      background: rgba(255,255,255,0.04); border-radius: 4px;
+      overflow: hidden; border: 1px solid rgba(255,255,255,0.07);
+    }
+    .food-img { height: 220px; position: relative; overflow: hidden; }
+    .food-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.6s;
+    }
+    .food-card:hover .food-img img { transform: scale(1.06); }
+    .food-body { padding: 1.2rem 1.4rem; }
+    .food-jp {
+      font-family: var(--ff-jp); font-size: 1rem; color: var(--gold);
+      margin-bottom: 0.15rem;
+    }
+    .food-en { font-size: 0.95rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
+    .food-desc { font-size: 0.83rem; color: rgba(246,239,227,0.55); line-height: 1.55; }
+
+    .festival-band {
+      background: rgba(181,39,31,0.1);
+      border: 1px solid rgba(181,39,31,0.3);
+      border-radius: 4px; padding: 1.6rem 2rem;
+      display: flex; align-items: flex-start; gap: 1.5rem;
+    }
+    .fest-icon { font-size: 2.5rem; flex-shrink: 0; }
+    .fest-title {
+      font-family: var(--ff-jp); font-size: 1.05rem; color: var(--gold);
+      margin-bottom: 0.15rem;
+    }
+    .fest-sub { font-size: 0.78rem; font-weight: 700; color: var(--red-lt);
+      letter-spacing: 0.1em; margin-bottom: 0.4rem;
+    }
+    .fest-desc { font-size: 0.83rem; color: rgba(246,239,227,0.55); font-style: italic; }
+
+    /* ═══════════════════════════════════════════════════════════
+       SLIDE 7 – FAMOUS PERSON
+    ═══════════════════════════════════════════════════════════ */
+    #person {
+      position: relative; background: var(--dark); overflow: hidden;
+    }
+    .person-bg-deco {
+      position: absolute; right: -10%; top: -10%;
+      width: 55%; height: 120%; opacity: 0.06;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='90' fill='none' stroke='%23C9972B' stroke-width='2'/%3E%3Ccircle cx='100' cy='100' r='60' fill='none' stroke='%23B5271F' stroke-width='1'/%3E%3C/svg%3E") center/cover no-repeat;
+      pointer-events: none;
+    }
+    .person-grid {
+      display: grid; grid-template-columns: auto 1fr; gap: 4rem;
+      align-items: center;
+    }
+    @media (max-width: 700px) { .person-grid { grid-template-columns: 1fr; } }
+    .person-portrait {
+      width: 220px; height: 280px;
+      position: relative; flex-shrink: 0;
+    }
+    .portrait-img {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 4px;
+      filter: grayscale(30%) sepia(20%);
+    }
+    .portrait-ring {
+      position: absolute; inset: -10px; border-radius: 8px;
+      border: 2px solid var(--gold); opacity: 0.4; z-index: -1;
+    }
+    .person-name-jp {
+      font-family: var(--ff-jp); font-size: clamp(1.6rem, 4vw, 2.8rem);
+      color: var(--gold); margin-bottom: 0.2rem;
+    }
+    .person-name-en {
+      font-family: var(--ff-en); font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+      font-weight: 300; font-style: italic; color: var(--white);
+      margin-bottom: 0.2rem;
+    }
+    .person-years {
+      font-size: 0.8rem; letter-spacing: 0.15em; color: rgba(246,239,227,0.35);
+      margin-bottom: 1.6rem;
+    }
+
+    /* ── Footer ──────────────────────────────────────────────── */
+    footer {
+      background: var(--dark); border-top: 1px solid rgba(181,39,31,0.25);
+      padding: 2.5rem; text-align: center;
+    }
+    .footer-jp {
+      font-family: var(--ff-jp); font-size: 1.2rem; color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+    .footer-en {
+      font-size: 0.75rem; letter-spacing: 0.2em; color: rgba(246,239,227,0.3);
+    }
+
+    /* ── Scroll-reveal animation ─────────────────────────────── */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-left {
+      opacity: 0; transform: translateX(-30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal-left.visible { opacity: 1; transform: none; }
+    .reveal-right {
+      opacity: 0; transform: translateX(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal-right.visible { opacity: 1; transform: none; }
+
+    /* ── Responsive tweaks ───────────────────────────────────── */
+    @media (max-width: 600px) {
+      nav { padding: 0.7rem 1.2rem; }
+      .nav-links { display: none; }
+      .slide-counter { display: none; }
+      section { padding: 5.5rem 0 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-logo">
+      くまもとけん
+      <span>Kumamoto Prefecture · Japan</span>
+    </div>
+    <div class="nav-links">
+      <a href="#intro">Intro</a>
+      <a href="#history">History</a>
+      <a href="#population">Population</a>
+      <a href="#distance">Distance</a>
+      <a href="#places">Places</a>
+      <a href="#food">Food</a>
+      <a href="#person">Person</a>
+    </div>
+  </nav>
+
+  <!-- Slide counter dots -->
+  <div class="slide-counter" id="dotNav">
+    <div class="dot active" data-target="intro"></div>
+    <div class="dot" data-target="history"></div>
+    <div class="dot" data-target="population"></div>
+    <div class="dot" data-target="distance"></div>
+    <div class="dot" data-target="places"></div>
+    <div class="dot" data-target="food"></div>
+    <div class="dot" data-target="person"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 1 – INTRODUCTION
+  ═══════════════════════════════════════════════════════════ -->
+  <section id="intro">
+    <div class="hero-bg">
+      <!-- Real photo: Kumamoto Castle by Christian Chen (Unsplash, free) -->
+      <img
+        src="https://images.unsplash.com/photo-1601823984263-b87b59798b70?w=1600&q=80&fit=crop"
+        onerror="this.src='https://source.unsplash.com/F5cTgglTKxU/1600x900'"
+        alt="Kumamoto Castle"
+      />
+    </div>
+    <div class="hero-deco"></div>
+    <div class="hero-content">
+      <div class="hero-inner">
+        <div class="hero-eyebrow reveal">くまもとけん</div>
+        <h1 class="hero-title reveal" style="transition-delay:0.1s">Kumamoto<br>Prefecture</h1>
+        <p class="hero-sub reveal" style="transition-delay:0.2s">Japan's Land of Fire &amp; Water</p>
+        <div class="hero-badges reveal" style="transition-delay:0.3s">
+          <span class="badge">🗾 Kyushu Island</span>
+          <span class="badge">🏯 Central Japan</span>
+          <span class="badge">🌋 Active Volcano</span>
+        </div>
+        <div class="hero-bullets reveal" style="transition-delay:0.4s">
+          <div class="bullet-item">
+            <div class="bull-dot"></div>
+            <div>
+              <div class="bull-jp">きゅうしゅうのなかぶにいちする</div>
+              <div class="bull-en">Located in central Kyushu, the southernmost main island of Japan</div>
+            </div>
+          </div>
+          <div class="bullet-item">
+            <div class="bull-dot"></div>
+            <div>
+              <div class="bull-jp">かごしまけん・みやざきけん・おおいたけんとせっする</div>
+              <div class="bull-en">Borders Kagoshima, Miyazaki, and Oita prefectures</div>
+            </div>
+          </div>
+          <div class="bullet-item">
+            <div class="bull-dot"></div>
+            <div>
+              <div class="bull-jp">けんちょうしょざいちはくまもとし</div>
+              <div class="bull-en">The prefectural capital city is Kumamoto City</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 2 – HISTORY
+  ═══════════════════════════════════════════════════════════ -->
+  <section id="history">
+    <div class="container">
+      <div class="history-grid">
+        <div class="reveal-left">
+          <div class="sec-tag">
+            <span class="jp">れきし</span>
+            <span class="bar"></span>
+            <span class="en">History</span>
+          </div>
+          <h2 class="slide-title">Kumamoto's Rich Historical Background</h2>
+          <p class="slide-sub">From feudal lords to samurai rebellions</p>
+
+          <div class="bullet-item">
+            <div class="bull-dot"></div>
+            <div>
+              <div class="bull-jp">くまもとじょうは１６０７ねんにかとうきよまさがきずいた</div>
+              <div class="bull-en">Kumamoto Castle was built in 1607 by the feudal lord Kato Kiyomasa</div>
+            </div>
+          </div>
+          <div class="bullet-item">
+            <div class="bull-dot"></div>
+            <div>
+              <div class="bull-jp">えどじだいには、ほそかわけがくまもとはんをおさめた</div>
+              <div class="bull-en">During the Edo period, the Hosokawa clan ruled the Kumamoto domain</div>
+            </div>
+          </div>
+          <div class="bullet-item">
+            <div class="bull-dot"></div>
+            <div>
+              <div class="bull-jp">１８７７ねん、さいごうたかもりのせいなんせんそうがくまもとでおきた</div>
+              <div class="bull-en">In 1877, the Satsuma Rebellion led by Saigo Takamori took place in Kumamoto</div>
+            </div>
+          </div>
+          <div class="bullet-item">
+            <div class="bull-dot"></div>
+            <div>
+              <div class="bull-jp">かとうきよまさはくまもとのいちばんゆうめいなれきしじんぶつである</div>
+              <div class="bull-en">Kato Kiyomasa is the most famous historical figure of Kumamoto</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal-right">
+          <div class="img-frame history-img">
+            <!-- Real photo: Kumamoto Castle at dusk (Unsplash free) -->
+            <img
+              src="https://images.unsplash.com/photo-1590559899731-a382839e5549?w=800&q=80&fit=crop"
+              onerror="this.src='https://source.unsplash.com/TIKa7WG0Qb8/800x600'"
+              alt="Kumamoto Castle stone walls"
+              loading="lazy"
+            />
+            <div class="img-caption">
+              <span class="cap-jp">くまもとじょう</span> &nbsp;·&nbsp; Kumamoto Castle, Japan
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 3 – POPULATION
+  ═══════════════════════════════════════════════════════════ -->
+  <section id="population">
+    <div class="container">
+      <div class="pop-grid">
+        <div class="reveal-left">
+          <div class="sec-tag">
+            <span class="jp">じんこう</span>
+            <span class="bar"></span>
+            <span class="en">Population</span>
+          </div>
+          <h2 class="slide-title">People &amp; Lifestyle</h2>
+          <p class="slide-sub">Life in Kumamoto Prefecture</p>
+
+          <div class="bullet-item">
+            <div class="bull-dot"></div>
+            <div>
+              <div class="bull-jp">じんこうはやく１７０まんにんである</div>
+              <div class="bull-en">The population is approximately 1.7 million people</div>
+            </div>
+          </div>
+          <div class="bullet-item">
+            <div class="bull-dot"></div>
+            <div>
+              <div class="bull-jp">くまもとしがいちばんひとのおおいしである</div>
+              <div class="bull-en">Kumamoto City is the most populated city in the prefecture</div>
+            </div>
+          </div>
+          <div class="bullet-item">
+            <div class="bull-dot"></div>
+            <div>
+              <div class="bull-jp">のうぎょうがさかんで、こめ・すいか・トマトがゆうめいである</div>
+              <div class="bull-en">Agriculture thrives — rice, watermelon, and tomatoes are famous products</div>
+            </div>
+          </div>
+          <div class="bullet-item">
+            <div class="bull-dot"></div>
+            <div>
+              <div class="bull-jp">しぜんがゆたかで、ざっていのよいかんきょうである</div>
+              <div class="bull-en">Rich nature provides a comfortable and relaxed living environment</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal-right" style="display:flex; flex-direction:column; gap:1.2rem; align-items:center;">
+          <div class="stat-card" style="width:100%;max-width:280px;">
+            <span class="stat-num">1.7M</span>
+            <span class="stat-label">Population</span>
+          </div>
+          <div class="img-frame" style="width:100%;max-width:280px; height:240px;">
+            <!-- Real photo: Japanese countryside / rice fields (Unsplash free) -->
+            <img
+              src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=80&fit=crop"
+              onerror="this.src='https://source.unsplash.com/random/600x400?japan,countryside'"
+              alt="Kumamoto countryside"
+              loading="lazy"
+            />
+            <div class="img-caption"><span class="cap-jp">くまもとのしぜん</span> · Nature of Kumamoto</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 4 – DISTANCE FROM TOKYO
+  ═══════════════════════════════════════════════════════════ -->
+  <section id="distance">
+    <div class="container">
+      <div class="dist-inner reveal">
+        <div class="sec-tag">
+          <span class="jp">とうきょうからのきょり</span>
+          <span class="bar"></span>
+          <span class="en">Distance from Tokyo</span>
+        </div>
+        <h2 class="slide-title">How to Reach Kumamoto</h2>
+        <p class="slide-sub">Travel routes from the capital</p>
+
+        <div class="dist-timeline">
+          <div class="dist-stop">
+            <div class="city">🗼 Tokyo</div>
+            <div class="note">Starting point</div>
+          </div>
+          <div class="dist-stop">
+            <div class="bullet-item" style="border:none;padding:0 0 0.4rem 0;">
+              <div class="bull-dot"></div>
+              <div>
+                <div class="bull-jp">とうきょうからくまもとまでやく９００キロメートルである</div>
+                <div class="bull-en">Kumamoto is approximately 900 km from Tokyo</div>
+              </div>
+            </div>
+            <div class="bullet-item" style="border:none;padding:0 0 0.4rem 0;">
+              <div class="bull-dot"></div>
+              <div>
+                <div class="bull-jp">ひこうきでは、はねだからくまもとまでやく１じかん４５ふんかかる</div>
+                <div class="bull-en">By airplane: about 1 hour 45 min from Haneda Airport to Kumamoto Airport</div>
+              </div>
+            </div>
+            <div class="bullet-item" style="border:none;padding:0;">
+              <div class="bull-dot"></div>
+              <div>
+                <div class="bull-jp">しんかんせんでは、とうきょうからやく３じかん４５ふんかかる</div>
+                <div class="bull-en">By Shinkansen: about 3 hours 45 min via the Kyushu Shinkansen line</div>
+              </div>
+            </div>
+          </div>
+          <div class="dist-stop">
+            <div class="city">🏯 Kumamoto</div>
+            <div class="note">Destination · <span style="color:var(--gold)">Kyushu Island</span></div>
+            <div style="display:flex;gap:0.7rem;flex-wrap:wrap;margin-top:0.6rem;">
+              <span class="dist-badge">✈ 1h 45min by plane</span>
+              <span class="dist-badge">🚄 3h 45min by Shinkansen</span>
+              <span class="dist-badge">📏 ~900 km</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bullet-item" style="margin-top:1.5rem;">
+          <div class="bull-dot"></div>
+          <div>
+            <div class="bull-jp">くまもとえきはJRきゅうしゅうしんかんせんのおもなえきである</div>
+            <div class="bull-en">Kumamoto Station is a major stop on the JR Kyushu Shinkansen line</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 5 – FAMOUS PLACES
+  ═══════════════════════════════════════════════════════════ -->
+  <section id="places">
+    <div class="container">
+      <div class="reveal">
+        <div class="sec-tag">
+          <span class="jp">ゆうめいなばしょ</span>
+          <span class="bar"></span>
+          <span class="en">Famous Places</span>
+        </div>
+        <h2 class="slide-title">Must-Visit Spots in Kumamoto</h2>
+        <p class="slide-sub">Explore history and nature side by side</p>
+      </div>
+
+      <div class="places-grid">
+        <!-- Kumamoto Castle -->
+        <div class="place-card reveal-left">
+          <img
+            src="https://images.unsplash.com/photo-1601823984263-b87b59798b70?w=900&q=80&fit=crop"
+            onerror="this.src='https://source.unsplash.com/F5cTgglTKxU/900x500'"
+            alt="Kumamoto Castle"
+            loading="lazy"
+          />
+          <div class="place-overlay">
+            <div class="place-jp">🏯 くまもとじょう</div>
+            <div class="place-en">Kumamoto Castle</div>
+            <div class="place-desc">
+              <span class="jp-line">いちばんゆうめいなお城で、にほんさんめいじょうのひとつ</span>
+              One of Japan's top 3 castles, recently restored after the 2016 earthquake
+            </div>
+          </div>
+        </div>
+
+        <!-- Mt. Aso -->
+        <div class="place-card reveal-right">
+          <img
+            src="https://images.unsplash.com/photo-1570459027562-4a916cc6113f?w=900&q=80&fit=crop"
+            onerror="this.src='https://source.unsplash.com/random/900x500?volcano,japan,aso'"
+            alt="Mount Aso volcano"
+            loading="lazy"
+          />
+          <div class="place-overlay">
+            <div class="place-jp">🌋 あそさん</div>
+            <div class="place-en">Mt. Aso — Active Volcano</div>
+            <div class="place-desc">
+              <span class="jp-line">せかいさいだいきゅうのカルデラをもつかっかざん</span>
+              One of the world's largest volcanic calderas — still active today
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="places-extra reveal">
+        <div class="bullet-item">
+          <div class="bull-dot"></div>
+          <div>
+            <div class="bull-jp">くまもとはしぜんとれきしがとてもゆたかなけんです</div>
+            <div class="bull-en">Kumamoto is a prefecture rich in both nature and history</div>
+          </div>
+        </div>
+        <div class="bullet-item">
+          <div class="bull-dot"></div>
+          <div>
+            <div class="bull-jp">まいとし、おおぜいのかんこうきゃくがおとずれます</div>
+            <div class="bull-en">Every year, a large number of tourists visit these famous spots</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 6 – LOCAL FOOD & FESTIVAL
+  ═══════════════════════════════════════════════════════════ -->
+  <section id="food">
+    <div class="container">
+      <div class="reveal">
+        <div class="sec-tag">
+          <span class="jp">たべもの・まつり</span>
+          <span class="bar"></span>
+          <span class="en">Local Food &amp; Festival</span>
+        </div>
+        <h2 class="slide-title">Taste &amp; Celebrate Kumamoto</h2>
+        <p class="slide-sub">Flavours and traditions unique to this land</p>
+      </div>
+
+      <div class="food-grid">
+        <!-- Kumamoto Ramen -->
+        <div class="food-card reveal-left">
+          <div class="food-img">
+            <img
+              src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=700&q=80&fit=crop"
+              onerror="this.src='https://source.unsplash.com/random/700x400?ramen,noodles,japan'"
+              alt="Kumamoto Ramen"
+              loading="lazy"
+            />
+          </div>
+          <div class="food-body">
+            <div class="food-jp">くまもとラーメン</div>
+            <div class="food-en">Kumamoto Ramen</div>
+            <div class="food-desc">
+              <span style="color:rgba(201,151,43,0.8);font-family:'Noto Serif JP',serif;font-size:0.8rem;display:block;margin-bottom:0.2rem;">
+                くまもとラーメンは、こってりとんこつスープがとくちょう
+              </span>
+              Rich, creamy tonkotsu pork-bone broth ramen — a beloved local specialty
+            </div>
+          </div>
+        </div>
+
+        <!-- Karashi Renkon -->
+        <div class="food-card reveal-right">
+          <div class="food-img">
+            <img
+              src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700&q=80&fit=crop"
+              onerror="this.src='https://source.unsplash.com/random/700x400?lotus,japanese,food'"
+              alt="Karashi Renkon lotus root"
+              loading="lazy"
+            />
+          </div>
+          <div class="food-body">
+            <div class="food-jp">からしれんこん</div>
+            <div class="food-en">Karashi Renkon</div>
+            <div class="food-desc">
+              <span style="color:rgba(201,151,43,0.8);font-family:'Noto Serif JP',serif;font-size:0.8rem;display:block;margin-bottom:0.2rem;">
+                からしれんこんは、くまもとのでんとうてきなたべものである
+              </span>
+              Lotus root stuffed with spicy mustard miso — a 400-year-old traditional Kumamoto dish
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Festival -->
+      <div class="festival-band reveal">
+        <div class="fest-icon">🎉</div>
+        <div>
+          <div class="fest-title">くまもとじょう・ひごもっこすまつり</div>
+          <div class="fest-sub">🏯 Kumamoto Castle Higo Mossoku Festival</div>
+          <div class="fest-desc">
+            <span style="color:rgba(201,151,43,0.8);font-family:'Noto Serif JP',serif;font-size:0.8rem;display:block;margin-bottom:0.2rem;">
+              くまもとじょう・ひごもっこすまつりはまいとし１１がつにひらかれる
+            </span>
+            Held every November at Kumamoto Castle — celebrating the region's rich culture with music, dance, and traditional performances
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 7 – FAMOUS PERSON
+  ═══════════════════════════════════════════════════════════ -->
+  <section id="person">
+    <div class="person-bg-deco"></div>
+    <div class="container">
+      <div class="reveal" style="margin-bottom:2.5rem;">
+        <div class="sec-tag">
+          <span class="jp">ゆうめいなじんぶつ</span>
+          <span class="bar"></span>
+          <span class="en">Famous Person</span>
+        </div>
+        <h2 class="slide-title">Famous Person from Kumamoto</h2>
+      </div>
+
+      <div class="person-grid">
+        <div class="person-portrait reveal-left">
+          <img
+            class="portrait-img"
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Miyamoto_Musashi%2C_attributed_to_Miyamoto_Mikinosuke%2C_17th_century.jpg/440px-Miyamoto_Musashi%2C_attributed_to_Miyamoto_Mikinosuke%2C_17th_century.jpg"
+            onerror="this.src='https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?w=440&q=80&fit=crop&crop=face'"
+            alt="Miyamoto Musashi"
+            loading="lazy"
+          />
+          <div class="portrait-ring"></div>
+        </div>
+
+        <div class="reveal-right">
+          <div class="person-name-jp">みやもとむさし</div>
+          <div class="person-name-en">Miyamoto Musashi</div>
+          <div class="person-years">1584 – 1645</div>
+
+          <div class="bullet-item">
+            <div class="bull-dot"></div>
+            <div>
+              <div class="bull-jp">えどじだいのゆうめいなけんごうである</div>
+              <div class="bull-en">A legendary swordsman of the Edo period, undefeated in 61 duels</div>
+            </div>
+          </div>
+          <div class="bullet-item">
+            <div class="bull-dot"></div>
+            <div>
+              <div class="bull-jp">「ごりんのしょ」というゆうめいなほんをかいた</div>
+              <div class="bull-en">Author of <em>"The Book of Five Rings"</em> — a timeless guide to strategy and philosophy</div>
+            </div>
+          </div>
+          <div class="bullet-item">
+            <div class="bull-dot"></div>
+            <div>
+              <div class="bull-jp">くまもとでさいごのねんをすごし、えのさくひんものこした</div>
+              <div class="bull-en">Spent his final years in Kumamoto, also leaving behind famous ink paintings</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-jp">くまもとけん — 熊本県</div>
+    <div class="footer-en">Kumamoto Prefecture · Japan · Educational Presentation</div>
+  </footer>
+
+  <script>
+    // ── Scroll reveal ────────────────────────────────────────────
+    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          // stagger children if needed
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+
+    // ── Dot navigation ───────────────────────────────────────────
+    const sections = document.querySelectorAll('section[id]');
+    const dots = document.querySelectorAll('.dot');
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        const id = dot.dataset.target;
+        document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const id = e.target.id;
+          dots.forEach(d => d.classList.remove('active'));
+          const active = document.querySelector(`.dot[data-target="${id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { threshold: 0.4 });
+
+    sections.forEach(s => sectionObserver.observe(s));
+  </script>
+</body>
+</html>
